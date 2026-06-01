@@ -16,6 +16,14 @@ from pathlib import Path
 # ── Путь к директории приложения ─────────────────────────────────────────────
 BASE_DIR = Path(__file__).parent
 
+def hex_to_rgba(hex_color, alpha=0.07):
+    """Convert HEX color (#RRGGBB) to Plotly-compatible RGBA string."""
+    hex_color = hex_color.lstrip("#")
+    r = int(hex_color[0:2], 16)
+    g = int(hex_color[2:4], 16)
+    b = int(hex_color[4:6], 16)
+    return f"rgba({r},{g},{b},{alpha})"
+
 # ── Импорт вычислительного модуля ─────────────────────────────────────────────
 import sys
 sys.path.insert(0, str(BASE_DIR))
@@ -287,7 +295,7 @@ with tab2:
                 name=row["login"],
                 line=dict(color=palette[i % len(palette)], width=2),
                 fill="toself",
-                fillcolor=palette[i % len(palette)].replace("#", "rgba(") + ",0.07)",
+                fillcolor=hex_to_rgba(palette[i % len(palette)], 0.07),
             ))
 
         fig_radar.update_layout(
